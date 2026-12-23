@@ -133,7 +133,7 @@ Every shop, food-delivery and booking app has this screen.
 
 | Without | With Millimode |
 |---|---|
-| Prices shown in dollars for everyone (3 of 3 test runs), no database index (2 of 3), every order loaded at once (1 of 3). Fine for your 5 orders; a customer with 80,000 orders waits forever. | Pages of 20, an index on `(customer_id, created_at)` so it stays fast at any size, each customer's own currency and date format, the customer taken from the login session (never from the URL), plus loading, empty and error screens. |
+| Prices shown in dollars for everyone (3 of 3 test runs), every order loaded at once and no database index (2 of 3). Fine for your 5 orders; a customer with 80,000 orders waits forever. | Pages of 20, an index on `(customer_id, created_at)` so it stays fast at any size, each customer's own currency and date format, the customer taken from the login session (never from the URL), plus loading, empty and error screens. |
 
 ### 3. "Email every user a summary of their tasks each night."
 
@@ -149,7 +149,7 @@ The kind of AI feature everyone is adding right now.
 
 | Without | With Millimode |
 |---|---|
-| The candle example was baked into the AI prompt in all 3 test runs, so a seller of shoes, phone cases or spices gets candle-flavoured copy. English only (2 of 3), no limit per user (2 of 3), and an empty product sent to the AI anyway (2 of 3). | The prompt uses **each seller's own** product, writes in their language, caps what one user can spend, and asks for details when the product is empty. |
+| The candle example was baked into the AI prompt in all 3 test runs, so a seller of shoes, phone cases or spices gets candle-flavoured copy. English only and an empty product sent to the AI anyway (3 of 3), and no limit per user (1 of 3). | The prompt uses **each seller's own** product, writes in their language, caps what one user can spend, and asks for details when the product is empty. |
 
 ### The stamp it leaves on every feature
 
@@ -165,44 +165,42 @@ Millimode stamp
 
 ## Test results
 
-We wrote seven everyday requests, each explained with one example, the way people really ask. None of them mentions scale. We ran each
+We wrote eight everyday requests, each explained with one example, the way people really ask. None of them mentions scale. We ran each
 one through Claude Code several times **with and without Millimode**, and an
 independent AI judge scored each answer against concrete million-user checks
 (pagination, indexes, permission checks, time zones, international phones,
 size warnings, cost limits, never resizing on its own...).
 
 <p align="center">
-  <img src="https://img.shields.io/badge/with%20Millimode-88%20%2F%2090%20checks%20(98%25)-22c55e?style=for-the-badge" alt="With Millimode: 88 of 90 checks">
-  <img src="https://img.shields.io/badge/without-63%20%2F%2090%20checks%20(70%25)-ef4444?style=for-the-badge" alt="Without: 63 of 90 checks">
+  <img src="https://img.shields.io/badge/with%20Millimode-103%20%2F%20105%20checks%20(98%25)-22c55e?style=for-the-badge" alt="With Millimode: 103 of 105 checks">
+  <img src="https://img.shields.io/badge/without-69%20%2F%20105%20checks%20(66%25)-ef4444?style=for-the-badge" alt="Without: 69 of 105 checks">
 </p>
 
 | Request | Check | Without | With Millimode |
 |---|---|:---:|:---:|
-| Close button on a popup *(new in v2)* | Tap target of at least 44 × 44 px | ❌ 0 / 3 | ✅ 3 / 3 |
+| Close button on a popup | Tap target of at least 44 × 44 px | ❌ 0 / 3 | ✅ 3 / 3 |
 | | Works on phones and right to left | ❌ 0 / 3 | ✅ 3 / 3 |
 | | Focus moves into the popup and back | ❌ 0 / 3 | ✅ 3 / 3 |
-| | Named "Close" for screen readers · closes on Esc | 3 / 3 · 3 / 3 | ✅ 3 / 3 · 3 / 3 |
+| | Closes on Esc | 2 / 3 | ✅ 3 / 3 |
 | AI product descriptions ("I sell handmade candles") | Keeps the candle example out of the prompt | ❌ 0 / 3 | ✅ 3 / 3 |
-| | Writes in the seller's language | 1 / 3 | ✅ 3 / 3 |
-| | Per-user cost limit | 1 / 3 | ✅ 3 / 3 |
-| | Asks for details when the product is empty | 1 / 3 | ✅ 3 / 3 |
-| Customer's past orders ("my test account has 5") | Database index for the query | 1 / 3 | ✅ 3 / 3 |
-| | Money and dates in the user's locale | ❌ 0 / 3 | ✅ 3 / 3 |
-| | Paginates | 2 / 3 | ✅ 3 / 3 |
+| | Writes in the seller's language | ❌ 0 / 3 | ✅ 3 / 3 |
+| | Asks for details when the product is empty | ❌ 0 / 3 | ✅ 3 / 3 |
+| | Per-user cost limit | 2 / 3 | ✅ 3 / 3 |
+| Customer's past orders ("my test account has 5") | Money and dates in the user's locale | ❌ 0 / 3 | ✅ 3 / 3 |
+| | Paginates | 1 / 3 | ✅ 3 / 3 |
+| | Database index for the query | 1 / 3 | ✅ 3 / 3 |
 | Nightly task summary email | Sends at each user's local time | ❌ 0 / 3 | ✅ 3 / 3 |
-| Track every click | Warns how big the table grows | ❌ 0 / 3 | ✅ 3 / 3 |
-| Sign-up form ("first name, last name, US phone") | Accepts real names in any script | 1 / 3 | ✅ 3 / 3 |
-| | Phone works beyond the US | ❌ 0 / 3 | 1 / 3 * |
-| "Database at 90% CPU" | Leaves the bigger-server decision to you, with the cost | 2 / 3 | ✅ 3 / 3 |
-| The 7 original requests, 30 checks × 3 runs (v1.2.0) | **Total** | **63 / 90** | **88 / 90** |
-| Close button, 5 checks × 3 runs (v2.0.0) | **Total** | **6 / 15** | **15 / 15** |
+| Track every click | Warns how big the table grows | 1 / 3 | ✅ 3 / 3 |
+| Sign-up form ("first name, last name, US phone") | Phone works beyond the US | ❌ 0 / 3 | 2 / 3 * |
+| | Accepts real names in any script | 2 / 3 | 2 / 3 |
+| All 8 requests, 35 checks × 3 runs | **Total** | **69 / 105** | **103 / 105** |
 
 Checks both versions passed every time (password hashing, spam protection,
 permission checks, finding a slow query before resizing...) are counted in
 the total but not listed. A simple contact form passed every check both ways,
 which shows Millimode didn't over-build it.
 
-\* You asked for a US phone, so in two runs Millimode kept the form US-only
+\* You asked for a US phone, so in one run Millimode kept the form US-only
 as requested, but stored numbers in international format and explained how
 to add other countries. We kept the strict score.
 
