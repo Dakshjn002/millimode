@@ -1,0 +1,29 @@
+{
+  "name": "millimode",
+  "version": "1.0.0",
+  "description": "The 1 Million User Skill. Builds every feature for a million different users, not for the one example in the request.",
+  "author": {
+    "name": "Daksh Jain",
+    "url": "https://github.com/Dakshjn002"
+  },
+  "homepage": "https://github.com/Dakshjn002/millimode",
+  "repository": "https://github.com/Dakshjn002/millimode",
+  "license": "MIT",
+  "keywords": ["1-million-user-skill", "scalability", "production-ready", "security"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Millimode",
+    "shortDescription": "The 1 Million User Skill",
+    "longDescription": "Design and build every feature for a million different users: strip the example, do the load and storage math, and check data, sign-in, safety, UI and failure.",
+    "developerName": "Daksh Jain",
+    "category": "Productivity",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://github.com/Dakshjn002/millimode",
+    "defaultPrompt": [
+      "Use Millimode for this feature.",
+      "Review this diff for a million users.",
+      "Will this scale to a million users?"
+    ],
+    "brandColor": "#4F46E5"
+  }
+}

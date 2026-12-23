@@ -1,0 +1,19 @@
+{
+  "name": "millimode",
+  "description": "The 1 Million User Skill. Built for a million users, not for one example.",
+  "owner": {
+    "name": "Daksh Jain",
+    "url": "https://github.com/Dakshjn002"
+  },
+  "plugins": [
+    {
+      "name": "millimode",
+      "description": "Builds every feature for a million different users, not for the one example in the request.",
+      "source": "./",
+      "category": "productivity",
+      "tags": ["1-million-user-skill", "scalability", "production-ready"],
+      "commands": "commands/",
+      "skills": "skills/"
+    }
+  ]
+}

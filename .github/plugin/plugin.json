@@ -1,0 +1,15 @@
+{
+  "name": "millimode",
+  "description": "The 1 Million User Skill. Builds every feature for a million different users, not for the one example in the request.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Daksh Jain",
+    "url": "https://github.com/Dakshjn002"
+  },
+  "homepage": "https://github.com/Dakshjn002/millimode",
+  "repository": "https://github.com/Dakshjn002/millimode",
+  "license": "MIT",
+  "keywords": ["1-million-user-skill", "scalability", "production-ready", "security"],
+  "commands": "commands/",
+  "skills": "skills/"
+}

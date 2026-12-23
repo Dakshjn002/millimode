@@ -1,0 +1,19 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build skill zips for Claude.ai and ChatGPT
+        run: |
+          cd skills
+          zip -r ../millimode.zip millimode
+          zip -r ../millimode-review.zip millimode-review
+      - run: gh release upload "$GITHUB_REF_NAME" millimode.zip millimode-review.zip --clobber || gh release create "$GITHUB_REF_NAME" millimode.zip millimode-review.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

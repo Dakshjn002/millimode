@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "millimode",
+  "description": "The 1 Million User Skill. Built for a million users, not for one example.",
+  "owner": {
+    "name": "Daksh Jain",
+    "url": "https://github.com/Dakshjn002"
+  },
+  "plugins": [
+    {
+      "name": "millimode",
+      "description": "Claude designs and builds every feature for a million different users, not the one example in your request.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

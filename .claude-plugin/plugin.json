@@ -1,0 +1,14 @@
+{
+  "name": "millimode",
+  "version": "1.0.0",
+  "description": "The 1 Million User Skill. Claude builds every feature for a million different users, not for the one example you gave it: load, database size, sign-in, safety, UI for every language and device, and failure, with warnings in numbers.",
+  "author": {
+    "name": "Daksh Jain",
+    "url": "https://github.com/Dakshjn002"
+  },
+  "homepage": "https://github.com/Dakshjn002/millimode",
+  "repository": "https://github.com/Dakshjn002/millimode",
+  "license": "MIT",
+  "keywords": ["1-million-user-skill", "scalability", "production-ready", "system-design", "security", "accessibility", "i18n"],
+  "hooks": "./hooks/hooks.json"
+}
