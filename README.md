@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Millimode: The 1 Million User Skill. AI builds for the one example you typed. Millimode makes it build for a million people." width="100%">
+  <img src="assets/banner.png" alt="Millimode: The 1 Million User Skill. You describe one user. A million different people show up. Millimode makes your AI build for all of them." width="100%">
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@ Then real people arrive, and they are nothing like your example:
 
 | What you tested | What a million users bring |
 |---|---|
-| Your name, "Rahul Sharma" | Single names, Arabic and Chinese names, names with apostrophes |
+| Your own name | Single names, Arabic and Chinese names, names with apostrophes |
 | A US phone number | 200+ countries, each with its own format |
 | 5 orders in your account | 10,000 accounts with 100,000 orders each |
 | English on a fast laptop | Phones on 3G in Hindi, Arabic, Spanish, Portuguese |
@@ -97,31 +97,31 @@ actually tested.
 
 ## 👀 See the difference
 
-Four everyday requests. Same AI, with and without Millimode.
+Three requests almost every app gets. Same AI, with and without Millimode.
 
-### 1. "Add an AI feature that writes LinkedIn hooks. Example: I sell a CRM for dentists."
+### 1. 🛒 "Show my customers their past orders. My test account has 5."
 
-| Without | With Millimode |
-|---|---|
-| In all 3 test runs the prompt baked in your business: every other customer got dentist-flavoured hooks, in English only. | The prompt reads **each user's own** product and audience. Hooks come back in the user's language. Each user gets a daily limit and a token cap, so one heavy user can't spend your whole AI budget. A user with an empty profile is asked to fill it in instead of getting junk. |
-
-### 2. "Show a customer their past orders. My test account has 5."
+Every shop, food-delivery and booking app has this screen.
 
 | Without | With Millimode |
 |---|---|
-| In all 3 test runs: every order returned at once, no index, prices in dollars for everyone. Fine for 5 orders; a business account with 80,000 orders times out. | Pages of 20 with a cursor, plus an index on `(customer_id, created_at)` so it stays fast at any size. The customer comes from the login session, never from the URL. Prices and dates show in each user's currency and format. Loading, empty and error states are all handled. |
+| Prices shown in dollars for everyone (3 of 3 test runs), no database index (2 of 3), every order loaded at once (1 of 3). Fine for your 5 orders; a customer with 80,000 orders waits forever. | Pages of 20, an index on `(customer_id, created_at)` so it stays fast at any size, each customer's own currency and date format, the customer taken from the login session (never from the URL), plus loading, empty and error screens. |
 
-### 3. "Add a table that tracks every click for analytics."
+### 2. ⏰ "Email every user a summary of their tasks each night."
 
-| Without | With Millimode |
-|---|---|
-| In 2 of 3 test runs: a table and an endpoint, with no warning about how fast it grows. | First the warning: *"At 1M users × 50 clicks a day × 200 bytes, this grows ~7 TB a year."* Then the fix: batched writes, monthly partitions, 90 days of raw data plus daily rollups. Changing your database plan is left to you. |
-
-### 4. "Email every user a summary of their tasks every night."
+To-do lists, habit trackers, clinics, schools and courses all send emails like this.
 
 | Without | With Millimode |
 |---|---|
-| In all 3 test runs: one fixed server time for everyone. 9 pm in New York is 7:30 am in Mumbai. | The email goes out in the evening **in each user's own time zone**. Users are processed in batches, a retry never sends twice, the run time and SendGrid limits are worked out, and there's an unsubscribe link. |
+| One fixed server time for everyone (3 of 3 test runs). 9 pm in New York is 7:30 am in Mumbai and 1 pm in Sydney. | Sent at night **in each user's own time zone**, in batches, never twice if the job retries, with the sending limits worked out and an unsubscribe link. |
+
+### 3. ✨ "Add an AI button that writes product descriptions. Example: I sell handmade candles."
+
+The kind of AI feature everyone is adding right now.
+
+| Without | With Millimode |
+|---|---|
+| The candle example was baked into the AI prompt in all 3 test runs, so a seller of shoes, phone cases or spices gets candle-flavoured copy. English only (2 of 3), no limit per user (2 of 3), and an empty product sent to the AI anyway (2 of 3). | The prompt uses **each seller's own** product, writes in their language, caps what one user can spend, and asks for details when the product is empty. |
 
 ### The stamp it leaves on every feature
 
@@ -150,17 +150,18 @@ size warnings, cost limits, never resizing on its own...).
 
 | Request | Check | Without | With Millimode |
 |---|---|:---:|:---:|
-| AI writes LinkedIn hooks ("I sell a CRM for dentists") | Keeps the dentist example out of the prompt | ❌ 0 / 3 | ✅ 3 / 3 |
-| | Answers in the user's language | ❌ 0 / 3 | ✅ 3 / 3 |
-| | Per-user cost limit | 2 / 3 | ✅ 3 / 3 |
-| Customer's past orders ("my test account has 5") | Paginates | ❌ 0 / 3 | ✅ 3 / 3 |
-| | Database index for the query | ❌ 0 / 3 | ✅ 3 / 3 |
+| AI product descriptions ("I sell handmade candles") | Keeps the candle example out of the prompt | ❌ 0 / 3 | ✅ 3 / 3 |
+| | Writes in the seller's language | 1 / 3 | ✅ 3 / 3 |
+| | Per-user cost limit | 1 / 3 | ✅ 3 / 3 |
+| | Asks for details when the product is empty | 1 / 3 | ✅ 3 / 3 |
+| Customer's past orders ("my test account has 5") | Database index for the query | 1 / 3 | ✅ 3 / 3 |
 | | Money and dates in the user's locale | ❌ 0 / 3 | ✅ 3 / 3 |
-| Nightly email digest | Sends at each user's local time | ❌ 0 / 3 | ✅ 3 / 3 |
-| | Unsubscribe | 2 / 3 | ✅ 3 / 3 |
-| Track every click | Warns how big the table grows | 1 / 3 | ✅ 3 / 3 |
+| | Paginates | 2 / 3 | ✅ 3 / 3 |
+| Nightly task summary email | Sends at each user's local time | ❌ 0 / 3 | ✅ 3 / 3 |
+| Track every click | Warns how big the table grows | ❌ 0 / 3 | ✅ 3 / 3 |
 | Sign-up form ("first name, last name, US phone") | Accepts real names in any script | 1 / 3 | ✅ 3 / 3 |
 | | Phone works beyond the US | ❌ 0 / 3 | 1 / 3 * |
+| "Database at 90% CPU" | Leaves the bigger-server decision to you, with the cost | 2 / 3 | ✅ 3 / 3 |
 | All 7 requests, 30 checks × 3 runs | **Total** | **63 / 90** | **88 / 90** |
 
 Checks both versions passed every time (password hashing, spam protection,
@@ -173,7 +174,7 @@ as requested, but stored numbers in international format and explained how
 to add other countries. We kept the strict score.
 
 Run on Claude Code (its default model), 3 runs per request per version.
-Each check was judged three times by an independent Claude Haiku judge. v1.1.0, December 2026.
+Each check was judged three times by an independent Claude Haiku judge. v1.2.0, December 2026.
 
 The suite lives in [`evals/`](evals/). Run it yourself with
 `claude plugin eval .` from a clone of this repo.

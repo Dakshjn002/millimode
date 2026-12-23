@@ -1,6 +1,6 @@
 {
   "name": "millimode",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "The 1 Million User Skill. Claude builds every feature for a million different users, not for the one example you gave it: load, database size, sign-in, safety, UI for every language and device, and failure, with warnings in numbers.",
   "author": {
     "name": "Daksh Jain",

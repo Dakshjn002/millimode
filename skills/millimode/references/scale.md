@@ -23,7 +23,7 @@ For each: cost an action × actions a user a day × users, against the limit.
 
 | Shared thing | Typical ceiling | Example math |
 |---|---|---|
-| A platform API key | YouTube Data API: 10,000 units a day; a search costs 100 | 100 searches a day for the whole platform. 200,000 users need a different design |
+| A platform API key | A free tier of 1,000 calls a day (maps, search, weather...) | 1,000 calls a day shared by everyone. 200,000 daily users doing one lookup each need 200× that |
 | An AI provider budget | Tokens a minute and money a month | 200,000 users × 10 calls × 2,000 tokens = 4 billion tokens a day; price it |
 | An email sender | Plan's daily cap | 1M sign-ups = 1M verification emails |
 | SMS / WhatsApp | Per-number and per-account limits, cost a message | Price it per country |
