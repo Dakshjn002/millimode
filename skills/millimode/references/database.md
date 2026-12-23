@@ -56,7 +56,7 @@ Never change the database plan or disk size yourself. Warn and ask.
 - **Counts on big tables are slow.** Show "10,000+" or keep a counter.
 - **Search.** `LIKE '%x%'` reads the whole table. Use full-text or trigram
   indexes, or a search service past a few million rows.
-- **Bulk writes** in batches (500–5,000 rows), not one statement per row,
+- **Bulk writes** in batches (500 to 5,000 rows), not one statement per row,
   not one giant transaction.
 - **Transactions short.** Never call an outside API inside a database transaction.
 

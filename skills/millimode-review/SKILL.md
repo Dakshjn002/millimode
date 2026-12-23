@@ -24,7 +24,9 @@ Report only real findings, most severe first, one per line:
 ```
 
 Areas: `example` (the request's example baked in), `data`, `auth`,
-`safety`, `ui`, `scale`, `failure`, `cost`.
+`safety`, `ui`, `scale`, `failure`, `cost`. For `ui`, test every element,
+even a close button, against the five questions: can everyone see it, find
+it, reach it, use it and understand it (`references/components.md`).
 
 Severity order: data loss or leak > security hole > breaks for a whole
 group of users (a country, a language, a device) > breaks at a number you

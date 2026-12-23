@@ -29,7 +29,7 @@ For each: cost an action × actions a user a day × users, against the limit.
 | SMS / WhatsApp | Per-number and per-account limits, cost a message | Price it per country |
 | One server IP fetching other sites | Gets rate-limited or blocked | Use the provider's API, a proxy pool, or caching |
 | In-memory state (maps, caches, locks) | One process | Lost on restart, not shared between instances |
-| Database connections | Often 25–100 for the whole server | Instances × pool size must fit |
+| Database connections | Often 25 to 100 for the whole server | Instances × pool size must fit |
 
 When a limit does not fit: cache, batch, make the call cheaper, move it to
 the user's own key, or charge for it. Then tell the person the real ceiling
@@ -52,7 +52,7 @@ tier pays for heavy users, say who pays at a million.
 
 ## Failure
 
-- A timeout on every outbound call (5–30 s), never infinite.
+- A timeout on every outbound call (5 to 30 s), never infinite.
 - Retries with exponential backoff and jitter, only for safe or idempotent
   calls; a cap on attempts.
 - Idempotency keys on payments, orders and messages so a retry never doubles.

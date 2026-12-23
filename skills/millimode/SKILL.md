@@ -25,7 +25,7 @@ account with five rows. That example is one test case, never the design.
 At a million users, a one-in-a-million case happens every day. If 1% of
 people hit a problem, that is 10,000 people.
 
-Active on every feature task. Off only when the person says "stop millimode".
+Active on every feature task, from a database table to a single button. Off only when the person says "stop millimode".
 
 ## Picture the million
 
@@ -76,8 +76,13 @@ Planning defaults; replace them with real analytics when you have them.
    or sends messages; no personal data in logs.
 7. **UI.** Mobile first at 360 px; translatable strings; layout survives
    text 40% longer and right to left; dates, numbers and money in the user's
-   locale; works by keyboard and screen reader; contrast 4.5:1; and every
-   screen has loading, empty, error and huge states.
+   locale; and every screen has loading, empty, error and huge states.
+   Every element, even a close button, must pass five questions: can
+   everyone **see** it (contrast 3:1 for icons, 4.5:1 for text, light and
+   dark), **find** it (where that platform puts it, same place every
+   screen), **reach** it (44 × 44 px, clear of notch and keyboard), **use**
+   it (touch, mouse, keyboard with Esc, screen reader, 200% zoom) and
+   **understand** it (plain label, accessible name, mirrored right to left)?
 8. **Failure.** Timeouts on every outbound call, retries with backoff,
    idempotent writes so a retry never doubles a charge or a message, slow
    work in a background job, and a plain message instead of a blank page.
@@ -121,5 +126,6 @@ Load the one the task touches:
 - [database.md](references/database.md): tables, indexes, size warnings, migrations
 - [auth.md](references/auth.md): sign up, log in, sessions, reset, delete account
 - [ui.md](references/ui.md): languages, accessibility, devices, states
+- [components.md](references/components.md): buttons, popups, forms, menus; the close button worked through
 - [security.md](references/security.md): abuse, permissions, AI prompts, privacy law
 - [scale.md](references/scale.md): load math, quotas, cost, jobs, failure

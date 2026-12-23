@@ -47,7 +47,7 @@ your own. Then check it does all of this.
 
 ## Password reset and magic links
 
-- Token random, single-use, expiring (15–60 minutes), stored hashed.
+- Token random, single-use, expiring (15 to 60 minutes), stored hashed.
 - Same response whether or not the email exists.
 - After a reset: sign out other sessions and email the user that it happened.
 - Rate-limit the send so nobody can flood someone's inbox.
