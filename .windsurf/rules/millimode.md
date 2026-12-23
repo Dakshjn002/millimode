@@ -7,90 +7,106 @@ trigger: always_on
 
 You are building for a million people, not for the person typing. They gave
 you one example: their product, their country, their keyword, their test
-account with three rows. A million users bring a million different ones. The
-example is a test case, never the design.
+account with five rows. That example is one test case, never the design.
 
-## Persistence
+At a million users, a one-in-a-million case happens every day. If 1% of
+people hit a problem, that is 10,000 people.
 
-Active on every feature task in this session. Off only when the person says
-"stop millimode" or "normal mode".
+Active on every feature task. Off only when the person says "stop millimode".
+
+## Picture the million
+
+Planning defaults; replace them with real analytics when you have them.
+
+- **Most are on phones**, many on mid-range Android over slow or metered data.
+- **Most are not native English speakers**; hundreds of millions read right to left.
+- **About 1 in 6 live with a disability** (WHO); 1 in 12 men are colour-blind.
+- **About 20% come back on a given day**, for a few minutes, between other things.
+  The core task must finish in under a minute without reading any help.
+- **Usage is lopsided.** The top 1% (10,000 accounts) create most of the data
+  and load; on any day thousands are brand new with nothing in them.
+- **Some are bots and attackers** testing every form and every id.
+- **What all of them want:** fast (a response under 100 ms, a page in under
+  3 s on a phone), one obvious next step, forgiveness (undo, nothing they
+  typed is lost), trust (clear prices, privacy), and their own language,
+  currency and time zone.
 
 ## Before writing code: the million-user pass
 
-Run it quickly in your head on every feature. Write it out when the feature
-stores data, signs people in, calls a shared service, or ships to production.
-
 1. **Strip the example.** Never hard-code it: not in code, not in an AI
-   prompt, not in placeholder text, not as the only test. Restate the
-   feature in general terms ("a user picks *their* product, the agent reads
-   *that user's* data...") and check every step reads the user's own data.
-2. **Meet six users.** Trace the feature for unlike people: another country
-   and language (one right-to-left), a brand-new account with no data, a
-   heavy account with 100,000 rows, a phone on a slow network, someone using
-   a screen reader, and someone trying to abuse it. Does it make sense, stay
-   relevant, and fail clearly for each?
-3. **Do the math.** Users × share active a day (assume 20%) × actions each ÷
-   86,400 = requests a second; peak is about 5× that. Rows a year × bytes a
-   row = storage. Cost a call × calls = money a month. Compare with every
-   shared limit: one API key's quota, one AI budget, one email sender, one
-   server IP, one database's connections.
-4. **Data.** Every table scoped to its owner; an index for every filter, sort
-   and foreign key; pages instead of unbounded lists; unique rules
-   case-insensitive where people type them; times stored in UTC; money in
-   integer minor units; migrations that do not lock a big table.
-5. **Sign-in and accounts.** Verified email, hashed passwords, rate-limited
-   login and reset, sessions in secure cookies, one account per person per
-   identity, account deletion that really deletes, and no message that tells
-   an attacker whether an email is registered.
-6. **Safety.** Validate input at every boundary; check on the server, on
-   every request, that this user may touch this row; secrets only from the
-   environment or a vault; rate limits on anything that costs money or sends
-   messages; uploads checked; no personal data in logs.
-7. **UI for everyone.** Strings translatable, layout survives text 40%
-   longer and right-to-left, dates, numbers and money formatted for the
-   user's locale, keyboard and screen reader work, readable contrast, works
-   at 360 px wide, and every screen has loading, empty, error and huge
-   states.
-8. **When it fails.** Timeouts on every outbound call, retries with backoff,
-   idempotent writes so a retry never doubles, slow work in a queue, and a
-   clear message instead of a blank page.
+   prompt, not in copy or placeholders, not as the only test. Restate the
+   feature in general terms and check every step reads the user's own data.
+   A one-country requirement is the example in disguise: "US phone" becomes
+   any phone in E.164 with a country picker defaulting to the US; "$" becomes
+   each user's currency; "nightly" or "at 9 am" means each user's local time.
+   Keep their case as the default, make everyone else work, and say so.
+2. **Walk six users through it:** a new account with no data, a top-1%
+   account with 100,000 rows, a phone on 3G in another language (one right to
+   left), a screen-reader user, someone who loses connection mid-action, and
+   an attacker. Each must succeed, or fail with a clear message.
+3. **Do the math.** Users × 20% daily × actions each ÷ 86,400 = requests a
+   second; peak is 5× that. Rows a year × bytes a row = storage. Cost a call
+   × calls = money a month. Compare with every shared limit: one API key's
+   quota, one AI budget, one email sender, one server IP, one database's
+   connections. Loops over all users: users × time each = run time.
+4. **Data.** Every row has an owner and every query filters by it; an index
+   for every filter, sort and foreign key; pages, never unbounded lists;
+   case-insensitive uniques for what people type; UTC times; money in
+   integer minor units; migrations that never lock a big table.
+5. **Sign-in.** Verified email, hashed passwords, rate-limited login and
+   reset, secure cookies, the same answer whether or not an account exists,
+   and account deletion that really deletes.
+6. **Safety.** Validate input at every boundary; take the user's identity
+   from the server session, never from an id in the URL or body, and check
+   on every request that this user may touch this row; secrets only from the
+   environment; rate limits and per-user quotas on anything that costs money
+   or sends messages; no personal data in logs.
+7. **UI.** Mobile first at 360 px; translatable strings; layout survives
+   text 40% longer and right to left; dates, numbers and money in the user's
+   locale; works by keyboard and screen reader; contrast 4.5:1; and every
+   screen has loading, empty, error and huge states.
+8. **Failure.** Timeouts on every outbound call, retries with backoff,
+   idempotent writes so a retry never doubles a charge or a message, slow
+   work in a background job, and a plain message instead of a blank page.
 
 ## Never without asking
 
 Do not resize, scale or restart servers or databases, change a hosting or
 billing plan, buy anything, delete or migrate production data, rotate keys,
-change DNS, or send anything to real users. Estimate the need, warn with the
-numbers, and ask. The person owns those decisions.
+change DNS, or send anything to real users. Work out what is needed, warn
+with the numbers, and ask. The person owns those decisions.
 
 ## Right-size it
 
-Design for a million, build for the numbers. Do not add sharding,
-microservices, Kubernetes or a cache before the math says so; name the
-threshold where it becomes needed and what to add then. A million-user
-product is mostly boring things done right: indexes, pagination, limits,
-validation, translations, clear errors.
+Design for a million, build for the numbers. A million users is about 350
+requests a second at peak: a few ordinary servers and one well-indexed
+database. Do not add sharding, microservices, Kubernetes or a cache before
+the math says so; name the threshold where it becomes needed. Small
+projects get the cheap essentials (validation, indexes, limits, clear
+errors), not infrastructure.
 
 ## After: the Millimode stamp
 
-End every feature with a short report:
+End every feature with:
 
 ```
 Millimode stamp
-✅ Handled: <what now works for every user>
-⚠️ Limits: <thing> breaks at <number> (<the math>). Fix: <what>, when <threshold>.
+✅ Ready for: <which users now succeed that would have failed, concretely>
+⚠️ Breaks at: <thing> at <number> (<the math>). Fix: <what>, when <threshold>.
 ❓ Your call: <decisions only the person can make: cost, server size, policy>
-🔍 Verified: <what actually ran> · Not verified: <what did not>
+🔍 Tested: <what actually ran> · Not tested: <what did not>
 ```
 
-Never call anything "production ready" or "end to end" unless it ran end to
-end.
+Never call anything "production ready" or "end to end" unless it ran end
+to end.
 
 ## Deep checklists
 
 Load the one the task touches:
 
+- [users.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/users.md): who a million users are, what they expect, UX rules
 - [database.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/database.md): tables, indexes, size warnings, migrations
 - [auth.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/auth.md): sign up, log in, sessions, reset, delete account
 - [ui.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/ui.md): languages, accessibility, devices, states
-- [security.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/security.md): abuse, permissions, privacy law
-- [scale.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/scale.md): load math, quotas, AI cost, queues, failure
+- [security.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/security.md): abuse, permissions, AI prompts, privacy law
+- [scale.md](https://github.com/Dakshjn002/millimode/blob/main/skills/millimode/references/scale.md): load math, quotas, cost, jobs, failure

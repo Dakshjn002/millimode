@@ -1,6 +1,6 @@
 {
   "name": "millimode",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The 1 Million User Skill. Builds every feature for a million different users, not for the one example in the request.",
   "contextFileName": "AGENTS.md"
 }
