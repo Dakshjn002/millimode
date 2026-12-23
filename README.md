@@ -5,7 +5,6 @@
 <p align="center">
   <a href="https://github.com/Dakshjn002/millimode/releases/latest"><img src="https://img.shields.io/github/v/release/Dakshjn002/millimode?style=for-the-badge&color=6366f1&label=version" alt="Latest version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a855f7?style=for-the-badge" alt="MIT license"></a>
-  <a href="https://github.com/Dakshjn002/millimode/stargazers"><img src="https://img.shields.io/github/stars/Dakshjn002/millimode?style=for-the-badge&color=ec4899" alt="GitHub stars"></a>
   <img src="https://img.shields.io/badge/works%20with-Claude%20·%20ChatGPT%20·%20Codex%20·%20Cursor%20·%20Gemini%20·%20Copilot-22d3ee?style=for-the-badge" alt="Works with Claude, ChatGPT, Codex, Cursor, Gemini, Copilot">
 </p>
 
@@ -52,40 +51,40 @@ to build something, it stops designing for you alone and designs for
 <table>
 <tr><td width="50%" valign="top">
 
-**🧹 Strips your example out**
+**🧹 Strips your example out**<br>
 Your example becomes a test case, never the design. It never ends up
 hard-coded in code, AI prompts or placeholders. "US phone" becomes every
 phone, with the US as the default.
 
-**👥 Walks six real users through it**
+**👥 Walks six real users through it**<br>
 A brand-new empty account. A huge account. A phone on 3G in another
 language. A screen-reader user. Someone who loses signal mid-action. An
 attacker.
 
-**🧮 Does the math, out loud**
+**🧮 Does the math, out loud**<br>
 Requests a second at peak, database size a year, cost a month, and every
 shared limit (API quotas, AI budget, email sending) that breaks first.
 
-**🗄️ Designs the data for a million**
+**🗄️ Designs the data for a million**<br>
 Owners on every row, indexes for every filter, pages instead of endless
 lists, safe migrations, money and time stored correctly.
 
 </td><td width="50%" valign="top">
 
-**🔐 Gets sign-in right**
+**🔐 Gets sign-in right**<br>
 Verified email, hashed passwords, rate-limited login, secure sessions, no
 leaking who has an account, real account deletion.
 
-**🛡️ Makes it safe**
+**🛡️ Makes it safe**<br>
 Every request checks *this* user may touch *this* data. Input validated,
 secrets protected, abuse limits, privacy laws (GDPR, India DPDP, CCPA).
 
-**📱 Builds UI for everyone**
+**📱 Builds UI for everyone**<br>
 Mobile first, any language including right to left, local dates and
 money, keyboard and screen reader, and loading, empty, error and huge
 states on every screen.
 
-**🧯 Plans for failure**
+**🧯 Plans for failure**<br>
 Timeouts, safe retries, no double charges or double emails, slow work in
 the background, a clear message instead of a blank page.
 
