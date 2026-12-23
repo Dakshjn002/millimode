@@ -235,8 +235,8 @@ claude plugin marketplace add Dakshjn002/millimode
 claude plugin install millimode@millimode
 ```
 
-Start a new session. Millimode loads at startup and stays on. It adds about
-400 tokens to each session.
+Start a new session. Millimode loads at startup and stays on. Its core rules
+add about 1,600 tokens to each session.
 
 **Claude desktop app (Code tab):** open *Customize*, click **+** next to
 personal plugins, choose *Create plugin and add marketplace* → *Add from
@@ -394,8 +394,8 @@ says so. In the tests, a simple contact form stayed simple.
 Never on its own. It warns you with numbers and asks.
 
 **What does it cost in tokens?**
-About 400 tokens a session in Claude Code. The detailed checklists load
-only when a task needs them.
+About 1,600 tokens a session in Claude Code, less than a page of text. The
+detailed checklists load only when a task needs them.
 
 **Which AI does it work with?**
 Claude (Code, desktop, web), ChatGPT, OpenAI Codex, Cursor, Windsurf, Gemini
